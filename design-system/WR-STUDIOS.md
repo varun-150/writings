@@ -51,8 +51,8 @@ Long-form paragraphs are constrained to a comfortable measure. Headings scale wi
 ## Interaction and accessibility
 
 - Visible keyboard focus, skip links, archive-return links, and mobile touch targets.
-- The archive keeps its original live search and adds a native command palette on Ctrl/Cmd+K, with arrow-key result navigation and direct routes.
-- Story covers use restrained pointer tilt and a reduced-motion-aware opening turn; touch devices expose card details without relying on hover.
+- The archive uses native story anchors, live search, a recoverable empty state, and a native command palette on Ctrl/Cmd+K, with arrow-key result navigation and direct story routes.
+- Story covers use restrained desktop pointer tilt and a reduced-motion-aware opening turn; touch devices expose card details without relying on hover. Search, featured-story and reader controls use visible cobalt focus states and a shared frosted-surface language.
 - Reduced-motion preferences disable particle/tilt animation and shorten loading transitions.
 - The shared Lenis reader loop runs through the GSAP ticker once; reading progress is optional and storage failures must not prevent reading.
 - Story cards remain readable on touch screens; no hover-only content is required to identify the story.
