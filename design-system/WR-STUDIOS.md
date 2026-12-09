@@ -4,19 +4,19 @@
 
 **Working concept:** The Folio — a quiet, editorial story archive with cinematic depth. The interface gives the stories the strongest visual voice; navigation and controls remain calm, direct, and readable.
 
-The WR brand palette is **70% black, 20% milk white, and 10% cobalt blue**. Black owns the canvas and primary surfaces; milk white carries typography, separators, and editorial contrast; cobalt is reserved for actionable states and shader-like blue illumination. The full brand gradient can still be supplied later and will be wired through the shared tokens.
+The WR brand palette is **70% black, 20% milk white, and 10% cobalt blue**. Black owns the canvas and primary surfaces; milk white carries typography, separators, and editorial contrast; cobalt is reserved for actionable states and shader-like blue illumination. The shared brand tokens are finalized as #08090A, #F4F1EA, #2F5BEA, and #8B8F96.
 
 ## Token architecture
 
 ```css
 /* Primitive values */
---wr-ink-950: #050608;
+--wr-ink-950: #08090A;
 --wr-ink-900: #090b10;
---wr-paper-100: #f5f2e8;
---wr-paper-200: #eae7dd;
---wr-cobalt: #0047ab;
---wr-cobalt-light: #3d78ff;
---wr-shader-glow: rgba(0, 71, 171, .22);
+--wr-paper-100: #F4F1EA;
+--wr-paper-200: #F4F1EA;
+--wr-cobalt: #2F5BEA;
+--wr-cobalt-light: #2F5BEA;
+--wr-shader-glow: rgba(47, 91, 234, .22);
 
 /* Semantic aliases */
 --wr-bg: var(--wr-ink-950);
@@ -51,6 +51,8 @@ Long-form paragraphs are constrained to a comfortable measure. Headings scale wi
 ## Interaction and accessibility
 
 - Visible keyboard focus, skip links, archive-return links, and mobile touch targets.
+- The archive keeps its original live search and adds a native command palette on Ctrl/Cmd+K, with arrow-key result navigation and direct routes.
+- Story covers use restrained pointer tilt and a reduced-motion-aware opening turn; touch devices expose card details without relying on hover.
 - Reduced-motion preferences disable particle/tilt animation and shorten loading transitions.
 - The shared Lenis reader loop runs through the GSAP ticker once; reading progress is optional and storage failures must not prevent reading.
 - Story cards remain readable on touch screens; no hover-only content is required to identify the story.
