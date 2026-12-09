@@ -2806,6 +2806,8 @@
                     emptyState = document.createElement('div');
                     emptyState.className = 'empty-results';
                     emptyState.id = 'story-search-empty';
+                    emptyState.setAttribute('role', 'status');
+                    emptyState.setAttribute('aria-live', 'polite');
                     emptyState.hidden = true;
                     emptyState.innerHTML = '<strong>No stories found.</strong>Try another title, mood, or category.';
                     bookshelf.appendChild(emptyState);
