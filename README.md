@@ -40,7 +40,7 @@ The site is more than a list of documents. It combines the archive with a purpos
 
 The shared design layer lives in `wr-ui.css`. It contains the primitive, semantic, and component tokens for typography, spacing, surfaces, borders, focus states, and responsive behavior.
 
-**Brand palette:** 70% black, 20% milk white, 10% cobalt blue. Cobalt is used for active navigation, buttons, progress, focus states, subtle edge lighting, and shader-like radial illumination. The shared story particles now use the cobalt shader color too. The custom WR gradient can be added later through `--wr-gradient`, `--wr-accent`, and `--wr-shader-glow`; avoid one-off colors in individual pages.
+**Brand palette:** 70% ink black (`#08090A`), 20% milk white (`#F4F1EA`), 10% cobalt (`#2F5BEA`), with slate secondary text (`#8B8F96`). Cobalt is used for active navigation, buttons, progress, focus states, subtle edge lighting, and shader-like radial illumination. The shared story particles now use the cobalt shader color too. The custom WR gradient can be added later through `--wr-gradient`, `--wr-accent`, and `--wr-shader-glow`; avoid one-off colors in individual pages.
 
 The shared cinematic reading engine remains in:
 
