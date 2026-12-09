@@ -9,24 +9,24 @@
 
 :root {
   /* Primitive tokens */
-  --wr-ink-950: #050608;
+  --wr-ink-950: #08090A;
   --wr-ink-900: #090b10;
   --wr-ink-850: #10131a;
   --wr-ink-800: #171b23;
   --wr-ink-700: #252b36;
-  --wr-paper-100: #f5f2e8;
-  --wr-paper-200: #eae7dd;
-  --wr-paper-300: #c8cad0;
-  --wr-stone-500: #9298a5;
+  --wr-paper-100: #F4F1EA;
+  --wr-paper-200: #F4F1EA;
+  --wr-paper-300: #8B8F96;
+  --wr-stone-500: #8B8F96;
   --wr-stone-600: #687080;
-  --wr-line: rgba(245, 242, 232, .14);
-  --wr-line-strong: rgba(245, 242, 232, .28);
+  --wr-line: rgba(244, 241, 234, .14);
+  --wr-line-strong: rgba(244, 241, 234, .28);
   --wr-overlay: rgba(8, 9, 8, .86);
 
   /* Brand hues — use cobalt as the only saturated color */
-  --wr-cobalt: #0047ab;
-  --wr-cobalt-light: #3d78ff;
-  --wr-shader-glow: rgba(0, 71, 171, .22);
+  --wr-cobalt: #2F5BEA;
+  --wr-cobalt-light: #2F5BEA;
+  --wr-shader-glow: rgba(47, 91, 234, .22);
 
   /* Semantic tokens */
   --wr-bg: var(--wr-ink-950);
@@ -41,7 +41,7 @@
   --wr-accent-contrast: var(--wr-ink-950);
   --wr-focus: var(--wr-cobalt-light);
   --wr-gradient: none; /* Replace centrally when the WR brand gradient is supplied */
-  --wr-glow: rgba(0, 71, 171, .16);
+  --wr-glow: rgba(47, 91, 234, .16);
   --wr-shadow: 0 24px 70px rgba(0, 0, 0, .32);
 
   /* Typography tokens */
@@ -432,7 +432,7 @@ button { -webkit-tap-highlight-color: transparent; }
   font: italic 500 clamp(1.1rem, 1.8vw, 1.45rem)/1.55 var(--wr-font-reading) !important;
 }
 .chapter-watermark {
-  color: rgba(243,241,234,.045) !important;
+  color: rgba(244, 241, 234,.045) !important;
   font: 500 clamp(7rem, 20vw, 17rem)/.8 var(--wr-font-display) !important;
   right: 0 !important;
   top: -.45em !important;
@@ -1088,12 +1088,12 @@ body:has(.content-wrapper) header {
   --accent: var(--wr-accent);
   --accent-bright: var(--wr-accent);
   --accent-dim: var(--wr-text-dim);
-  --accent-rgb: 216, 213, 203;
+  --accent-rgb: 47, 91, 234;
   --accent-glow: var(--wr-glow);
-  --accent-whisper: rgba(243, 241, 234, .03);
+  --accent-whisper: rgba(244, 241, 234, .03);
 }
 body {
-  --wr-accent: var(--accent, #d8d5cb);
+  --wr-accent: var(--accent, #2F5BEA);
   background-color: var(--bg-primary, var(--wr-bg)) !important;
   background-image: var(--bg-gradient, var(--wr-gradient)) !important;
   color: var(--text-primary, var(--wr-text)) !important;
@@ -1102,7 +1102,7 @@ body:has(.bookshelf-wrapper) {
   --accent: var(--wr-accent);
   --accent-bright: var(--wr-accent);
   --accent-dim: var(--wr-text-dim);
-  --accent-rgb: 216, 213, 203;
+  --accent-rgb: 47, 91, 234;
   --accent-glow: var(--wr-glow);
 }
 body[data-chapter-theme] { --wr-accent: var(--accent); }
@@ -1141,8 +1141,8 @@ body[data-chapter-theme] { --wr-accent: var(--accent); }
 
 /* Midnight Escape's previous colored pseudo-gradient is disabled until brand colors are finalized. */
 body:has(.content-wrapper) {
-  --accent-rgba-05: rgba(243,241,234,.025);
-  --accent-dark-rgba-05: rgba(243,241,234,.015);
+  --accent-rgba-05: rgba(244, 241, 234,.025);
+  --accent-dark-rgba-05: rgba(244, 241, 234,.015);
 }
 body:has(.content-wrapper)::before { background: none !important; }
 .btn-font {
@@ -1232,22 +1232,22 @@ body[data-chapter-theme="lavender"] {
    of using equal amounts of all three colors.
    ========================================================= */
 :root {
-  --wr-ink-950: #050608;
+  --wr-ink-950: #08090A;
   --wr-ink-900: #090b10;
   --wr-ink-850: #10131a;
   --wr-ink-800: #171b23;
   --wr-ink-700: #252b36;
 
-  --wr-paper-100: #f5f2e8; /* milk white */
-  --wr-paper-200: #eae7dd;
-  --wr-paper-300: #c8cad0;
-  --wr-stone-500: #9298a5;
+  --wr-paper-100: #F4F1EA; /* milk white */
+  --wr-paper-200: #F4F1EA;
+  --wr-paper-300: #8B8F96;
+  --wr-stone-500: #8B8F96;
   --wr-stone-600: #687080;
 
-  --wr-cobalt: #0047ab;
-  --wr-cobalt-light: #3d78ff;
-  --wr-cobalt-rgb: 0, 71, 171;
-  --wr-cobalt-light-rgb: 61, 120, 255;
+  --wr-cobalt: #2F5BEA;
+  --wr-cobalt-light: #2F5BEA;
+  --wr-cobalt-rgb: 47, 91, 234;
+  --wr-cobalt-light-rgb: 47, 91, 234;
   --wr-shader-glow: rgba(var(--wr-cobalt-rgb), .22);
   --wr-shader-core: rgba(var(--wr-cobalt-light-rgb), .13);
 
@@ -1276,7 +1276,7 @@ body[data-chapter-theme="lavender"] {
   --accent: var(--wr-cobalt-light);
   --accent-bright: var(--wr-cobalt-light);
   --accent-dim: var(--wr-cobalt-light);
-  --accent-rgb: 0, 71, 171;
+  --accent-rgb: 47, 91, 234;
   --accent-glow: rgba(var(--wr-cobalt-rgb), .23);
   --accent-whisper: rgba(var(--wr-cobalt-rgb), .09);
   --accent-rgba-20: rgba(var(--wr-cobalt-rgb), .20);
@@ -1290,7 +1290,7 @@ body,
 body[data-chapter-theme],
 body[data-chapter-theme="cosmic"],
 body[data-chapter-theme="lavender"] {
-  --wr-bg: #050608;
+  --wr-bg: #08090A;
   --wr-text: var(--wr-paper-200);
   --wr-text-strong: var(--wr-paper-100);
   --wr-accent: var(--wr-cobalt);
@@ -1303,7 +1303,7 @@ body[data-chapter-theme="lavender"] {
   --accent: var(--wr-cobalt-light) !important;
   --accent-bright: var(--wr-cobalt-light) !important;
   --accent-dim: var(--wr-cobalt-light) !important;
-  --accent-rgb: 0, 71, 171 !important;
+  --accent-rgb: 47, 91, 234 !important;
   --accent-glow: rgba(var(--wr-cobalt-rgb), .23) !important;
   --accent-whisper: rgba(var(--wr-cobalt-rgb), .09) !important;
   --accent-rgba-20: rgba(var(--wr-cobalt-rgb), .20) !important;
@@ -1337,7 +1337,7 @@ body:has(.content-wrapper) {
 
 /* Shader-like cobalt illumination: diffuse blue light, no extra palette hues. */
 #splash-screen {
-  background: #050608 !important;
+  background: #08090A !important;
   background-image:
     radial-gradient(ellipse 55% 45% at 50% 45%, rgba(var(--wr-cobalt-rgb), .20), rgba(var(--wr-cobalt-rgb), .06) 40%, transparent 74%) !important;
 }
@@ -1494,7 +1494,7 @@ body:has(.content-wrapper)::before {
   background-color: var(--wr-bg) !important;
   background-image:
     radial-gradient(ellipse 56% 55% at 75% 10%, rgba(var(--wr-cobalt-rgb), .22), transparent 74%),
-    linear-gradient(145deg, #050608 55%, #090d16 100%) !important;
+    linear-gradient(145deg, #08090A 55%, #090d16 100%) !important;
 }
 .hero-badge { border-color: rgba(var(--wr-cobalt-light-rgb), .42) !important; color: var(--wr-cobalt-light) !important; }
 .hero-divider { background: var(--wr-cobalt) !important; box-shadow: 0 0 16px rgba(var(--wr-cobalt-light-rgb), .3); }
@@ -1596,3 +1596,94 @@ body:has(.content-wrapper)::before {
 /* No loader gate and no JS-dependent hidden copy: the reader is usable from first paint. */
 .preloader { display: none !important; }
 .landing-tag, .landing-subtitle, .landing-meta, #begin-btn, #scroll-hint { opacity: 1; transform: none; }
+
+
+/* WR CONTINUUM — final shared palette aliases */
+:root {
+  --wr-ink-950:#08090A;
+  --wr-paper-100:#F4F1EA;
+  --wr-paper-200:#F4F1EA;
+  --wr-paper-300:#8B8F96;
+  --wr-stone-500:#8B8F96;
+  --wr-cobalt:#2F5BEA;
+  --wr-cobalt-light:#2F5BEA;
+  --wr-cobalt-rgb:47,91,234;
+  --wr-cobalt-light-rgb:47,91,234;
+  --wr-shader-glow:rgba(47,91,234,.20);
+  --wr-shader-core:rgba(47,91,234,.12);
+  --wr-bg:#08090A;
+  --wr-text:#F4F1EA;
+  --wr-text-strong:#F4F1EA;
+  --wr-text-muted:#8B8F96;
+  --wr-text-dim:#8B8F96;
+  --wr-accent:#2F5BEA;
+  --wr-accent-contrast:#F4F1EA;
+  --wr-focus:#2F5BEA;
+  --bg-primary:#08090A;
+  --text-hero:#F4F1EA;
+  --text-primary:#F4F1EA;
+  --text-secondary:#8B8F96;
+  --accent:#2F5BEA;
+  --accent-bright:#2F5BEA;
+  --accent-dim:#2F5BEA;
+  --accent-rgb:47,91,234;
+  --accent-glow:rgba(47,91,234,.22);
+  --accent-whisper:rgba(47,91,234,.07);
+}
+html,body{background-color:#08090A!important;color:#F4F1EA!important}
+body[data-chapter-theme],body[data-chapter-theme="cosmic"],body[data-chapter-theme="lavender"]{
+  --bg-primary:#08090A!important;--text-hero:#F4F1EA!important;
+  --text-primary:#F4F1EA!important;--text-secondary:#8B8F96!important;
+  --accent:#2F5BEA!important;--accent-bright:#2F5BEA!important;
+  --accent-dim:#2F5BEA!important;--accent-rgb:47,91,234!important;
+  --accent-glow:rgba(47,91,234,.22)!important;
+}
+
+/* A restrained, tactile book-cover treatment for the archive grid. */
+.book-card{
+  isolation:isolate;overflow:hidden;border-radius:14px!important;
+  border-color:rgba(244,241,234,.10)!important;background:#090B10!important;
+  transform-style:preserve-3d;
+  transition:transform 460ms cubic-bezier(.2,.75,.2,1),border-color 300ms ease,box-shadow 460ms cubic-bezier(.2,.75,.2,1)!important;
+}
+.book-card::before{
+  content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;
+  opacity:var(--wr-pointer-active,0);
+  background:radial-gradient(320px circle at var(--wr-pointer-x,50%) var(--wr-pointer-y,50%),rgba(47,91,234,.18),transparent 68%);
+  transition:opacity 240ms ease;
+}
+.book-card::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;z-index:6;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(244,241,234,.28),transparent);opacity:.45;
+}
+.book-cover-container{isolation:isolate;background:#08090A!important}
+.book-cover-container::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:clamp(5px,.8vw,11px);z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(244,241,234,.10),transparent);opacity:.72;
+}
+.book-card:hover,.book-card:focus-visible,.book-card:focus-within{
+  transform:translateY(-6px);border-color:rgba(47,91,234,.62)!important;
+  box-shadow:0 24px 56px rgba(0,0,0,.46),0 0 0 1px rgba(47,91,234,.18),0 18px 42px rgba(47,91,234,.10)!important;
+}
+.book-card:active{transform:translateY(-2px) scale(.995)}
+.book-info-footer{background:#090B10!important}
+.book-info-footer h3{color:#F4F1EA!important}
+.book-info-footer p{color:#8B8F96!important}
+.overlay-mood,.read-story-cta,.archive-kicker,.catalog-label,.curator-tag{color:#2F5BEA!important}
+.story-search input{color:#F4F1EA!important}
+.story-search input::placeholder,.story-search kbd,.catalog-results{color:#8B8F96!important}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline-color:#2F5BEA!important}
+@media(hover:none),(pointer:coarse){
+ .book-card .card-overlay{
+  opacity:1!important;visibility:visible!important;
+  background:linear-gradient(to top,rgba(8,9,10,.96) 0%,rgba(8,9,10,.82) 42%,rgba(8,9,10,.08) 100%)!important;
+  padding:1.15rem!important;
+ }
+ .book-card .overlay-title{font-size:1.1rem!important}
+ .book-card .overlay-meta{display:block!important;font-size:.72rem!important;line-height:1.45!important;margin-bottom:.6rem!important;color:#F4F1EA!important}
+ .book-card:hover{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .book-card,.book-card::before,.book-card .book-cover-container img,.book-card .card-overlay{transition-duration:.01ms!important;animation-duration:.01ms!important}
+ .book-card:hover,.book-card:focus-visible,.book-card:focus-within,.book-card:active{transform:none!important}
+}

@@ -11,24 +11,24 @@
 
 :root {
     /* ---- Void Palette ---- */
-    --void: #050608;
+    --void: #08090A;
     --surface: #090b10;
     --surface-lift: #10131a;
     --surface-glass: rgba(5, 6, 8, .86);
 
     /* ---- Default / Landing Theme ---- */
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 
     /* ---- Typography ---- */
     --font-display: 'Cinzel', serif;
@@ -66,82 +66,82 @@
 
 /* ---- Chapter 1: Sunset / Longing ---- */
 [data-chapter-theme="sunset"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 /* ---- Chapter 2: Midnight / Grief ---- */
 [data-chapter-theme="midnight"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 /* ---- Chapter 3: Cosmic / Transcendence ---- */
 [data-chapter-theme="cosmic"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 /* ---- Chapter 4: Gold / Rebirth ---- */
 [data-chapter-theme="gold"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 /* ---- Chapter 5: Lavender / Mystery ---- */
 [data-chapter-theme="lavender"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 
@@ -1720,166 +1720,166 @@ body.focus-active .focus-indicator {
    ============================================================ */
 
 [data-chapter-theme="calmness"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="romance"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="tension"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="fear"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="sadness"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="instability"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="violence"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="curiosity"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="release"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="resolution"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
 
 [data-chapter-theme="isolation"] {
-    --bg-primary: #050608;
-    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0, 71, 171, .12) 0%, #050608 100%);
-    --text-hero: #f5f2e8;
-    --text-primary: #eae7dd;
-    --text-secondary: #9298a5;
+    --bg-primary: #08090A;
+    --bg-gradient: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(47, 91, 234, .12) 0%, #08090A 100%);
+    --text-hero: #F4F1EA;
+    --text-primary: #F4F1EA;
+    --text-secondary: #8B8F96;
     --text-muted: #252b36;
-    --accent: #0047ab;
-    --accent-bright: #3d78ff;
-    --accent-dim: #0047ab;
-    --accent-rgb: 0, 71, 171;
-    --accent-glow: rgba(0, 71, 171, .23);
-    --accent-whisper: rgba(0, 71, 171, .06);
+    --accent: #2F5BEA;
+    --accent-bright: #2F5BEA;
+    --accent-dim: #2F5BEA;
+    --accent-rgb: 47, 91, 234;
+    --accent-glow: rgba(47, 91, 234, .23);
+    --accent-whisper: rgba(47, 91, 234, .06);
 }
