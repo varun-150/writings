@@ -30,6 +30,8 @@ WR is a personal collection of original stories, scripts, and interactive narrat
 The site is more than a list of documents. It combines the archive with a purpose-built reading experience:
 
 - **Story discovery:** live search across titles, mood, and story details, alongside genre/category filters.
+- **Command palette:** press Ctrl/Cmd+K to search the same story data in a keyboard-navigable dialog; the original inline search and `/` shortcut remain available.
+- **Interactive covers:** subtle pointer tilt, a cover-opening turn before navigation, and touch-friendly story details.
 - **Editorial archive:** a featured story, illustrated covers, reading notes, and a responsive story shelf.
 - **Cinematic reading:** chapter navigation, scroll-driven reveals, changing chapter atmosphere, reading progress, and focus mode on supported story pages.
 - **Reading continuity:** local reading progress can be saved in the browser and used to continue a story on the same device.
