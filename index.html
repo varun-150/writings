@@ -2899,6 +2899,12 @@
                     cursorSpan.className = 'typing-cursor';
                     textTarget.parentNode.insertBefore(cursorSpan, textTarget.nextSibling);
 
+                    // Reduced-motion users get the complete answer immediately; do not run the typewriter timer.
+                    if (prefersReducedMotion) {
+                        completeTyping(id);
+                        return;
+                    }
+
                     typingTimer = setInterval(() => {
                         if (charIndex < introText.length) {
                             textTarget.textContent += introText.charAt(charIndex);
