@@ -2224,6 +2224,39 @@
         </div>
     </section>
 
+    
+    <dialog id="wr-search-dialog" class="wr-search-dialog" aria-labelledby="wr-search-dialog-title">
+        <div class="wr-search-dialog__surface">
+            <div class="wr-search-dialog__topline">
+                <div>
+                    <span class="wr-search-dialog__eyebrow">WR · THE STORY VAULT</span>
+                    <h2 id="wr-search-dialog-title">Find a story</h2>
+                </div>
+                <button type="button" class="wr-search-dialog__close" aria-label="Close story search" data-wr-search-close>×</button>
+            </div>
+            <label class="wr-search-dialog__field" for="wr-search-dialog-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>
+                </svg>
+                <input id="wr-search-dialog-input" type="search" autocomplete="off" autofocus
+                    aria-label="Search all stories" aria-controls="wr-search-dialog-results"
+                    aria-keyshortcuts="ArrowDown ArrowUp Enter Escape"
+                    placeholder="Search titles, moods, themes, or notes…">
+                <kbd>ESC</kbd>
+            </label>
+            <div class="wr-search-dialog__meta">
+                <span id="wr-search-dialog-count">13 stories</span>
+                <span>↑ ↓ navigate&nbsp;&nbsp; ↵ open</span>
+            </div>
+            <div id="wr-search-dialog-results" class="wr-search-dialog__results"
+                role="listbox" aria-label="Story search results"></div>
+            <div class="wr-search-dialog__footer">
+                <span>Original stories · Writings of WazirV</span>
+                <span>CTRL / ⌘ + K</span>
+            </div>
+        </div>
+    </dialog>
+
     <footer>
         <div class="footer-content">
             <p>Written and built by Varun &bull; 2024&ndash;present</p>
@@ -3003,19 +3036,7 @@
             });
     </script>
 
-<script>
-(() => {
- const searchField = document.getElementById('story-search-input') || document.querySelector('.story-search input');
- if (!searchField) return;
- document.addEventListener('keydown', (event) => {
-  const isSearchShortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
-  if (isSearchShortcut) {
-   event.preventDefault(); searchField.focus({ preventScroll: true });
-   searchField.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-  } else if (event.key === 'Escape' && document.activeElement === searchField) searchField.blur();
- });
-})();
-</script>
+
 
 <script>
 (() => {
@@ -3056,6 +3077,139 @@
             card.setAttribute('aria-busy', 'true');
             window.setTimeout(() => window.location.assign(destination[1]), reducedMotion ? 0 : 360);
         }, true);
+    });
+})();
+</script>
+
+
+<script>
+(() => {
+    const dialog = document.getElementById('wr-search-dialog');
+    const input = document.getElementById('wr-search-dialog-input');
+    const list = document.getElementById('wr-search-dialog-results');
+    const count = document.getElementById('wr-search-dialog-count');
+    const fallbackSearch = document.getElementById('story-search-input');
+    if (!dialog || !input || !list || !count) return;
+
+    const getStories = () => Array.from(document.querySelectorAll('#story-bookshelf .book-card'))
+        .map(card => {
+            const titleNode = card.querySelector('.book-info-footer h3');
+            const title = titleNode ? titleNode.textContent.trim() : 'Untitled story';
+            const destination = (card.getAttribute('onclick') || '')
+                .match(/(?:window\.)?location\.href\s*=\s*['"]([^'"]+)['"]/);
+            const details = Array.from(card.querySelectorAll(
+                '.catalog-line, .catalog-synopsis, .overlay-mood, .overlay-meta, .book-info-footer p'
+            )).map(node => node.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+            return {
+                title,
+                detail: details.slice(0, 2).join(' · ') || 'Open this story',
+                searchable: (title + ' ' + card.textContent + ' ' + (card.dataset.category || '')).toLowerCase(),
+                href: destination ? destination[1] : null
+            };
+        }).filter(story => story.href);
+
+    let matches = [];
+    let activeIndex = 0;
+
+    function setActive(index) {
+        const options = Array.from(list.querySelectorAll('[role="option"]'));
+        if (!options.length) return;
+        activeIndex = Math.max(0, Math.min(index, options.length - 1));
+        options.forEach((option, i) => {
+            const active = i === activeIndex;
+            option.setAttribute('aria-selected', String(active));
+            option.classList.toggle('is-active', active);
+        });
+        input.setAttribute('aria-activedescendant', options[activeIndex].id);
+        options[activeIndex].scrollIntoView({ block: 'nearest' });
+    }
+
+    function openStory(story) {
+        if (!story || !story.href) return;
+        dialog.close();
+        window.location.assign(story.href);
+    }
+
+    function renderResults() {
+        const query = input.value.trim().toLowerCase();
+        matches = getStories().filter(story => !query || story.searchable.includes(query));
+        list.replaceChildren();
+        count.textContent = matches.length + (matches.length === 1 ? ' story' : ' stories');
+        activeIndex = 0;
+        input.removeAttribute('aria-activedescendant');
+
+        if (!matches.length) {
+            const empty = document.createElement('p');
+            empty.className = 'wr-search-dialog__empty';
+            empty.textContent = 'No stories found. Try a different title, mood, or word.';
+            list.appendChild(empty);
+            return;
+        }
+
+        matches.forEach((story, index) => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.className = 'wr-search-dialog__result';
+            option.id = 'wr-search-option-' + index;
+            option.setAttribute('role', 'option');
+            option.setAttribute('aria-selected', String(index === 0));
+            option.tabIndex = -1;
+
+            const copy = document.createElement('span');
+            copy.className = 'wr-search-dialog__copy';
+            const title = document.createElement('strong');
+            title.textContent = story.title;
+            const detail = document.createElement('span');
+            detail.textContent = story.detail;
+            copy.append(title, detail);
+
+            const arrow = document.createElement('span');
+            arrow.className = 'wr-search-dialog__arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            option.append(copy, arrow);
+            option.addEventListener('click', () => openStory(story));
+            list.appendChild(option);
+        });
+        setActive(0);
+    }
+
+    function openPalette() {
+        if (typeof dialog.showModal !== 'function') {
+            if (fallbackSearch) fallbackSearch.focus();
+            return;
+        }
+        input.value = '';
+        renderResults();
+        dialog.showModal();
+        input.focus();
+    }
+
+    document.addEventListener('keydown', event => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            openPalette();
+        }
+    });
+
+    input.addEventListener('input', renderResults);
+    input.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' && matches.length) {
+            event.preventDefault();
+            setActive((activeIndex + 1) % matches.length);
+        } else if (event.key === 'ArrowUp' && matches.length) {
+            event.preventDefault();
+            setActive((activeIndex - 1 + matches.length) % matches.length);
+        } else if (event.key === 'Enter' && matches.length) {
+            event.preventDefault();
+            openStory(matches[activeIndex]);
+        }
+    });
+
+    const closeButton = dialog.querySelector('[data-wr-search-close]');
+    if (closeButton) closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
     });
 })();
 </script>

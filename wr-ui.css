@@ -1743,3 +1743,95 @@ body[data-chapter-theme],body[data-chapter-theme="cosmic"],body[data-chapter-the
   .book-cover-container { transition: none !important; }
   .book-card.is-opening .book-cover-container { transform: none !important; }
 }
+
+
+/* WR command palette — a native dialog backed by the existing story-card data. */
+.wr-search-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-width: 680px;
+  max-height: min(82vh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(244,241,234,.16);
+  border-radius: 18px;
+  overflow: hidden;
+  color: #F4F1EA;
+  background: rgba(9,11,16,.97);
+  box-shadow: 0 32px 110px rgba(0,0,0,.66), 0 0 52px rgba(47,91,234,.14);
+  backdrop-filter: blur(22px) saturate(115%);
+}
+.wr-search-dialog::backdrop {
+  background: rgba(3,4,7,.76);
+  backdrop-filter: blur(7px);
+}
+.wr-search-dialog__surface { padding: clamp(1rem,3vw,1.55rem); }
+.wr-search-dialog__topline {
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;
+}
+.wr-search-dialog__eyebrow {
+  color:#2F5BEA;font:600 .62rem/1.4 var(--wr-font-ui);letter-spacing:.2em;text-transform:uppercase;
+}
+.wr-search-dialog__topline h2 {
+  margin:.22rem 0 0;color:#F4F1EA;font:500 clamp(1.45rem,4vw,2rem)/1.1 var(--wr-font-display);
+}
+.wr-search-dialog__close {
+  width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(244,241,234,.15);
+  border-radius:50%;background:rgba(255,255,255,.035);color:#F4F1EA;font:300 1.35rem/1 var(--wr-font-ui);
+  cursor:pointer;transition:background 180ms ease,border-color 180ms ease;
+}
+.wr-search-dialog__close:hover { background:rgba(47,91,234,.16);border-color:rgba(47,91,234,.52); }
+.wr-search-dialog__field {
+  display:flex;align-items:center;gap:.75rem;min-height:54px;padding:0 .9rem;
+  border:1px solid rgba(244,241,234,.16);border-radius:10px;background:rgba(255,255,255,.035);
+}
+.wr-search-dialog__field:focus-within { border-color:#2F5BEA;box-shadow:0 0 0 3px rgba(47,91,234,.14); }
+.wr-search-dialog__field svg { width:18px;height:18px;flex:0 0 auto;color:#2F5BEA; }
+.wr-search-dialog__field input {
+  width:100%;min-width:0;border:0;outline:0;background:transparent;color:#F4F1EA;
+  font:400 .92rem/1.4 var(--wr-font-ui);
+}
+.wr-search-dialog__field input::placeholder { color:#8B8F96; }
+.wr-search-dialog__field kbd {
+  flex:0 0 auto;padding:.22rem .42rem;border:1px solid rgba(244,241,234,.14);
+  border-radius:5px;color:#8B8F96;font:600 .58rem var(--wr-font-ui);
+}
+.wr-search-dialog__meta,.wr-search-dialog__footer {
+  display:flex;justify-content:space-between;gap:1rem;color:#8B8F96;
+  font:500 .62rem/1.5 var(--wr-font-ui);letter-spacing:.04em;
+}
+.wr-search-dialog__meta { padding:.75rem .15rem .55rem; }
+.wr-search-dialog__results {
+  display:grid;gap:.35rem;max-height:min(48vh,420px);overflow:auto;padding:.1rem .15rem .4rem;
+  overscroll-behavior:contain;
+}
+.wr-search-dialog__result {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;
+  padding:.85rem .9rem;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#F4F1EA;text-align:left;cursor:pointer;
+  transition:background 160ms ease,border-color 160ms ease;
+}
+.wr-search-dialog__result:hover,.wr-search-dialog__result.is-active,
+.wr-search-dialog__result[aria-selected="true"] {
+  border-color:rgba(47,91,234,.34);background:rgba(47,91,234,.10);
+}
+.wr-search-dialog__copy { display:grid;gap:.2rem;min-width:0; }
+.wr-search-dialog__copy strong {
+  overflow:hidden;color:#F4F1EA;font:500 1rem/1.25 var(--wr-font-display);text-overflow:ellipsis;
+}
+.wr-search-dialog__copy span {
+  overflow:hidden;color:#8B8F96;font:400 .7rem/1.45 var(--wr-font-ui);
+  text-overflow:ellipsis;white-space:nowrap;
+}
+.wr-search-dialog__arrow { color:#2F5BEA;font:500 1.05rem var(--wr-font-ui); }
+.wr-search-dialog__empty { margin:0;padding:2rem 1rem;color:#8B8F96;text-align:center;font:.82rem/1.6 var(--wr-font-ui); }
+.wr-search-dialog__footer {
+  padding:.8rem .15rem 0;border-top:1px solid rgba(244,241,234,.08);
+}
+@media(max-width:540px) {
+  .wr-search-dialog { width:calc(100vw - 1rem);max-height:88vh;border-radius:14px; }
+  .wr-search-dialog__meta span:last-child { display:none; }
+  .wr-search-dialog__footer span:first-child { max-width:65%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .wr-search-dialog__close,.wr-search-dialog__result,.wr-search-dialog__field { transition:none!important; }
+}
