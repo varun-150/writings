@@ -2021,3 +2021,66 @@ input[type="checkbox"], input[type="radio"] { accent-color:var(--wr-cobalt); wid
   .book-card,.book-card:hover,.book-card:focus-visible,.featured-card,.featured-btn,
   .filter-link,.contact-link { transform:none!important; transition:none!important; }
 }
+
+
+/* Reader navigation and utility controls share the same frosted cobalt state language. */
+.control-btn, .replay-btn, .chapter-dot, .sidebar-item, .qa-q-btn {
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+.control-btn {
+  border: 1px solid var(--wr-glass-edge) !important;
+  background: rgba(16,19,26,.62) !important;
+  color: var(--wr-text-muted) !important;
+}
+.control-btn:hover, .control-btn[aria-pressed="true"] {
+  border-color: rgba(47,91,234,.7) !important;
+  background: rgba(47,91,234,.16) !important;
+  color: var(--wr-paper-100) !important;
+}
+.chapter-dot {
+  border: 1px solid rgba(244,241,234,.14) !important;
+  background: rgba(16,19,26,.58) !important;
+  color: var(--wr-text-muted) !important;
+}
+.chapter-dot:hover, .chapter-dot.active, .chapter-dot[aria-current="true"] {
+  border-color: var(--wr-cobalt) !important;
+  background: rgba(47,91,234,.24) !important;
+  color: var(--wr-paper-100) !important;
+  box-shadow: 0 0 18px rgba(47,91,234,.16) !important;
+}
+.sidebar-item {
+  border: 1px solid transparent !important;
+  background: rgba(16,19,26,.36) !important;
+  color: var(--wr-text-muted) !important;
+}
+.sidebar-item:hover, .sidebar-item.active {
+  border-color: rgba(47,91,234,.34) !important;
+  background: rgba(47,91,234,.12) !important;
+  color: var(--wr-paper-100) !important;
+}
+.sidebar-item.active .sb-num, .sidebar-item:hover .sb-num {
+  color: var(--wr-cobalt) !important;
+}
+.qa-q-btn {
+  border: 1px solid rgba(244,241,234,.12) !important;
+  background: rgba(16,19,26,.48) !important;
+  color: var(--wr-text-muted) !important;
+}
+.qa-q-btn:hover, .qa-q-btn.active {
+  border-color: rgba(47,91,234,.52) !important;
+  background: rgba(47,91,234,.12) !important;
+  color: var(--wr-paper-100) !important;
+  box-shadow: 0 0 20px rgba(47,91,234,.10) !important;
+}
+.replay-btn {
+  border: 1px solid rgba(47,91,234,.60) !important;
+  border-radius: 999px !important;
+  background: rgba(47,91,234,.10) !important;
+  color: var(--wr-paper-100) !important;
+}
+.replay-btn:hover {
+  border-color: var(--wr-cobalt) !important;
+  background: rgba(47,91,234,.24) !important;
+  color: var(--wr-paper-100) !important;
+}
