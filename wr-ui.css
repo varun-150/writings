@@ -1697,6 +1697,22 @@ body[data-chapter-theme],body[data-chapter-theme="cosmic"],body[data-chapter-the
   transition-delay: var(--wr-reveal-delay, 0ms);
 }
 .wr-reveal.wr-reveal-visible { opacity: 1; filter: blur(0); }
+/* Preserve the existing hover/tilt physics while the card is also a reveal target. */
+.book-card.wr-reveal {
+  transition:
+    transform 460ms cubic-bezier(.2,.75,.2,1),
+    border-color 300ms ease,
+    box-shadow 460ms cubic-bezier(.2,.75,.2,1),
+    opacity 680ms cubic-bezier(.2,.75,.2,1) var(--wr-reveal-delay, 0ms),
+    filter 680ms cubic-bezier(.2,.75,.2,1) var(--wr-reveal-delay, 0ms) !important;
+}
+.featured-card.wr-reveal {
+  transition:
+    opacity 680ms cubic-bezier(.2,.75,.2,1) var(--wr-reveal-delay, 0ms),
+    filter 680ms cubic-bezier(.2,.75,.2,1) var(--wr-reveal-delay, 0ms),
+    border-color 300ms ease,
+    box-shadow 460ms cubic-bezier(.2,.75,.2,1) !important;
+}
 
 /* Physical cover turn on activation, then continue to the original story route. */
 .book-cover-container {
