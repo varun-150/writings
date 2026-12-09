@@ -1687,3 +1687,43 @@ body[data-chapter-theme],body[data-chapter-theme="cosmic"],body[data-chapter-the
  .book-card,.book-card::before,.book-card .book-cover-container img,.book-card .card-overlay{transition-duration:.01ms!important;animation-duration:.01ms!important}
  .book-card:hover,.book-card:focus-visible,.book-card:focus-within,.book-card:active{transform:none!important}
 }
+
+
+/* Scroll choreography: reveal by opacity, never by hiding content before JS runs. */
+.wr-reveal {
+  opacity: 0;
+  filter: blur(3px);
+  transition: opacity 680ms cubic-bezier(.2,.75,.2,1), filter 680ms cubic-bezier(.2,.75,.2,1);
+  transition-delay: var(--wr-reveal-delay, 0ms);
+}
+.wr-reveal.wr-reveal-visible { opacity: 1; filter: blur(0); }
+
+/* Physical cover turn on activation, then continue to the original story route. */
+.book-cover-container {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(.22,.8,.24,1), filter 360ms ease;
+}
+.book-card.is-opening { pointer-events: none; border-color: #2F5BEA !important; }
+.book-card.is-opening .book-cover-container {
+  transform: perspective(1500px) rotateY(-78deg);
+  filter: brightness(.72);
+}
+.book-card.is-opening .book-info-footer { opacity: .35; transition: opacity 220ms ease; }
+
+@media (min-width: 769px) {
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    background: rgba(8,9,10,.82);
+    border-bottom: 1px solid rgba(244,241,234,.08);
+    backdrop-filter: blur(16px) saturate(112%);
+    -webkit-backdrop-filter: blur(16px) saturate(112%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr-reveal { opacity: 1 !important; filter: none !important; transition: none !important; }
+  .book-cover-container { transition: none !important; }
+  .book-card.is-opening .book-cover-container { transform: none !important; }
+}

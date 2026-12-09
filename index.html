@@ -3016,6 +3016,50 @@
  });
 })();
 </script>
+
+<script>
+(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Reveal archive sections/cards as they enter the viewport; content stays visible without JS.
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+        const revealTargets = document.querySelectorAll(
+            '.archive-intro-inner, .featured-card, .catalog-tools, #story-bookshelf .book-card, footer .footer-content'
+        );
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('wr-reveal-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+        revealTargets.forEach((element, index) => {
+            element.classList.add('wr-reveal');
+            element.style.setProperty('--wr-reveal-delay', `${Math.min(index % 5, 4) * 55}ms`);
+            revealObserver.observe(element);
+        });
+    }
+
+    // Turn the cover before opening the existing story route. The href is read from
+    // the existing inline destination; no story link or content is rewritten.
+    document.querySelectorAll('#story-bookshelf .book-card').forEach(card => {
+        card.addEventListener('click', event => {
+            if (event.target.closest('a, button, input, textarea, select, [contenteditable="true"]')) return;
+            const destination = (card.getAttribute('onclick') || '')
+                .match(/(?:window\.)?location\.href\s*=\s*['"]([^'"]+)['"]/);
+            if (!destination) return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            card.classList.add('is-opening');
+            card.setAttribute('aria-busy', 'true');
+            window.setTimeout(() => window.location.assign(destination[1]), reducedMotion ? 0 : 360);
+        }, true);
+    });
+})();
+</script>
+
 </body>
 
 </html>
