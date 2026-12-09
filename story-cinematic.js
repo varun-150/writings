@@ -795,7 +795,13 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebar.classList.remove('visible');
             sidebar.inert = true;
             document.body.classList.remove('focus-active');
-            if (focusBtn) focusBtn.setAttribute('aria-pressed', 'false');
+            if (focusBtn) {
+                focusBtn.setAttribute('aria-pressed', 'false');
+                if (focusOnIcon && focusOffIcon) {
+                    focusOnIcon.classList.remove('icon-hidden');
+                    focusOffIcon.classList.add('icon-hidden');
+                }
+            }
             if (beginBtn) beginBtn.focus({ preventScroll: true });
 
             // Reset theme
