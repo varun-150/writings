@@ -2043,7 +2043,7 @@ input[type="checkbox"], input[type="radio"] { accent-color:var(--wr-cobalt); wid
   background: rgba(16,19,26,.58) !important;
   color: var(--wr-text-muted) !important;
 }
-.chapter-dot:hover, .chapter-dot.active, .chapter-dot[aria-current="true"] {
+.chapter-dot:hover, .chapter-dot.active, .chapter-dot[aria-current="step"] {
   border-color: var(--wr-cobalt) !important;
   background: rgba(47,91,234,.24) !important;
   color: var(--wr-paper-100) !important;
