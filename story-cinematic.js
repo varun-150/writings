@@ -178,11 +178,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('main-header');
     const sidebar = document.getElementById('sidebar-nav');
 
+    // The landing page hides these controls visually; keep them out of the Tab order until opened.
+    if (storyWrapper) storyWrapper.inert = true;
+    if (header) header.inert = true;
+    if (sidebar) sidebar.inert = true;
+
     function startStoryFlow() {
-        // Activate story
-        storyWrapper.classList.add('active');
-        header.classList.add('visible');
-        sidebar.classList.add('visible');
+        // Activate the reader and expose only its visible navigation controls.
+        if (storyWrapper) {
+            storyWrapper.inert = false;
+            storyWrapper.classList.add('active');
+        }
+        if (header) {
+            header.inert = false;
+            header.classList.add('visible');
+        }
+        if (sidebar) {
+            sidebar.inert = false;
+            sidebar.classList.add('visible');
+        }
+
+        // Move keyboard focus from the soon-to-hide landing CTA into the reader navigation.
+        const firstChapterControl = header ? header.querySelector('.chapter-dot') : null;
+        if (firstChapterControl) firstChapterControl.focus({ preventScroll: true });
 
         // Set first chapter theme
         const firstCh = document.querySelector('.chapter-section');
@@ -769,10 +787,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power3.out'
             });
 
-            // Hide story
+            // Hide and disable the reader controls before returning focus to the landing CTA.
             storyWrapper.classList.remove('active');
+            storyWrapper.inert = true;
             header.classList.remove('visible');
+            header.inert = true;
             sidebar.classList.remove('visible');
+            sidebar.inert = true;
+            document.body.classList.remove('focus-active');
+            if (focusBtn) focusBtn.setAttribute('aria-pressed', 'false');
+            if (beginBtn) beginBtn.focus({ preventScroll: true });
 
             // Reset theme
             document.body.removeAttribute('data-chapter-theme');
