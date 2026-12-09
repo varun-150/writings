@@ -2505,11 +2505,29 @@
             const header = document.getElementById('main-header');
             const sidebar = document.getElementById('sidebar-nav');
 
+            // Keep visually hidden reader controls out of the keyboard order until the story opens.
+            if (storyWrapper) storyWrapper.inert = true;
+            if (header) header.inert = true;
+            if (sidebar) sidebar.inert = true;
+
             function startStoryFlow() {
-                // Activate story
-                storyWrapper.classList.add('active');
-                header.classList.add('visible');
-                sidebar.classList.add('visible');
+                // Activate the reader and expose its visible navigation controls.
+                if (storyWrapper) {
+                    storyWrapper.inert = false;
+                    storyWrapper.classList.add('active');
+                }
+                if (header) {
+                    header.inert = false;
+                    header.classList.add('visible');
+                }
+                if (sidebar) {
+                    sidebar.inert = false;
+                    sidebar.classList.add('visible');
+                }
+
+                // Move keyboard focus into the reader instead of leaving it on the hidden landing CTA.
+                const firstChapterControl = header ? header.querySelector('.chapter-dot') : null;
+                if (firstChapterControl) firstChapterControl.focus({ preventScroll: true });
 
                 // Set first chapter theme
                 applyChapterTheme('sunset');
@@ -2989,12 +3007,18 @@
 
                     // Update nav dots
                     dots.forEach((dot, i) => {
-                        dot.classList.toggle('active', i === index);
+                        const current = i === index;
+                        dot.classList.toggle('active', current);
+                        if (current) dot.setAttribute('aria-current', 'step');
+                        else dot.removeAttribute('aria-current');
                     });
 
                     // Update sidebar
                     sidebarItems.forEach((item, i) => {
-                        item.classList.toggle('active', i === index);
+                        const current = i === index;
+                        item.classList.toggle('active', current);
+                        if (current) item.setAttribute('aria-current', 'step');
+                        else item.removeAttribute('aria-current');
                     });
                 }
 
@@ -3031,8 +3055,10 @@
             const focusOffIcon = focusBtn ? focusBtn.querySelector('.icon-focus-off') : null;
 
             if (focusBtn) {
+                focusBtn.setAttribute('aria-pressed', String(document.body.classList.contains('focus-active')));
                 focusBtn.addEventListener('click', () => {
                     const isActive = document.body.classList.toggle('focus-active');
+                    focusBtn.setAttribute('aria-pressed', String(isActive));
 
                     if (focusOnIcon && focusOffIcon) {
                         focusOnIcon.classList.toggle('icon-hidden', isActive);
@@ -3071,10 +3097,22 @@
                         ease: 'power3.out'
                     });
 
-                    // Hide story
+                    // Hide and disable reader controls before returning focus to the landing CTA.
                     storyWrapper.classList.remove('active');
+                    storyWrapper.inert = true;
                     header.classList.remove('visible');
+                    header.inert = true;
                     sidebar.classList.remove('visible');
+                    sidebar.inert = true;
+                    document.body.classList.remove('focus-active');
+                    if (focusBtn) {
+                        focusBtn.setAttribute('aria-pressed', 'false');
+                        if (focusOnIcon && focusOffIcon) {
+                            focusOnIcon.classList.remove('icon-hidden');
+                            focusOffIcon.classList.add('icon-hidden');
+                        }
+                    }
+                    if (beginBtn) beginBtn.focus({ preventScroll: true });
 
                     // Reset theme
                     document.body.removeAttribute('data-chapter-theme');
