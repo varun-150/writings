@@ -679,12 +679,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update nav dots
             dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
+                const current = i === index;
+                dot.classList.toggle('active', current);
+                if (current) dot.setAttribute('aria-current', 'step');
+                else dot.removeAttribute('aria-current');
             });
 
             // Update sidebar
             sidebarItems.forEach((item, i) => {
-                item.classList.toggle('active', i === index);
+                const current = i === index;
+                item.classList.toggle('active', current);
+                if (current) item.setAttribute('aria-current', 'step');
+                else item.removeAttribute('aria-current');
             });
         }
 
